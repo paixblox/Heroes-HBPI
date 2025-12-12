@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Healthy Buck • Private Daily-Life Membership</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+:root {
+--bg-top: #c9f1f5;
+--bg-bottom: #bfe4d9;
+--card-bg: rgba(255,255,255,0.94);
+--card-border: rgba(255,255,255,0.7);
+--text-main: #204c3b;
+--text-muted: #54706a;
+--accent-from: #73d5ae;
+--accent-to: #53bde0;
+--accent-deep: #2e9379;
+--shadow-soft: 0 18px 40px rgba(12, 57, 45, 0.18);
+--radius-lg: 24px;
+--radius-md: 18px;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+height:100%;
+font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:var(--text-main);
+scroll-behavior:smooth;
+}
+body {
+background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+padding:18px;
+}
+.page { max-width:900px; margin:0 auto 44px; }
+
+/* HERO */
+.hero {
+margin-top:14px;
+padding:28px 22px 30px;
+border-radius:var(--radius-lg);
+background:radial-gradient(circle at top left,rgba(255,255,255,0.98),rgba(255,255,255,0.9));
+box-shadow:var(--shadow-soft);
+border:1px solid var(--card-border);
+position:relative;
+overflow:hidden;
+}
+.hero::before{
+content:"";
+position:absolute;
+inset:-40%;
+background:
+radial-gradient(circle at 10% 10%,rgba(115,213,174,.25),transparent 60%),
+radial-gradient(circle at 90% 90%,rgba(83,189,224,.25),transparent 60%);
+opacity:.8;
+pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;}
+
+.logo-pill{
+display:inline-flex;align-items:center;gap:8px;
+padding:6px 13px;border-radius:999px;
+background:rgba(191,228,217,0.55);
+font-size:13px;color:var(--text-muted);
+margin-bottom:10px;
+}
+.logo-pill span:first-child{
+font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+h1{
+font-size:clamp(32px,4.6vw,44px);
+line-height:1.18;margin-bottom:12px;
+}
+.hero-sub{
+font-size:17px;
+line-height:1.55;
+color:var(--text-muted);
+margin-bottom:18px;max-width:36rem;
+}
+
+.hero-ctas{
+display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;
+}
+.btn{
+appearance:none;border-radius:999px;border:none;
+padding:11px 20px;font-size:15px;font-weight:600;
+cursor:pointer;display:inline-flex;align-items:center;
+justify-content:center;gap:6px;text-decoration:none;
+transition:transform .06s ease,box-shadow .12s ease,opacity .1s ease;
+white-space:nowrap;
+}
+.btn-primary{
+background:linear-gradient(135deg,var(--accent-from),var(--accent-to));
+color:#043428;box-shadow:var(--shadow-soft);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 24px 50px rgba(12,57,45,0.27);}
+.btn-secondary{
+background:rgba(255,255,255,0.9);
+color:var(--accent-deep);
+border:1px solid rgba(135,190,174,0.7);
+}
+.mini-note{
+font-size:13px;color:var(--text-muted);margin-top:6px;
+}
+
+/* SECTIONS */
+section{margin-top:26px;}
+.section-card{
+background:var(--card-bg);
+border-radius:var(--radius-lg);
+padding:20px 18px 22px;
+box-shadow:var(--shadow-soft);
+border:1px solid var(--card-border);
+}
+.section-title{
+font-size:20px;
+margin-bottom:8px;
+text-align:center;
+}
+.section-lead{
+font-size:15px;
+line-height:1.6;
+color:var(--text-muted);
+margin-bottom:14px;
+text-align:center;
+}
+
+/* MINI TOOL STYLES */
+.hb-mini-tool {
+max-width: 420px;
+margin: 0 auto;
+padding: 1.8rem 2rem;
+border-radius: 1.25rem;
+background: rgba(255, 255, 255, 0.92);
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-size: 1rem;
+}
+
+.hb-tool-title {
+margin: 0 0 0.45rem;
+font-size: 1.3rem;
+font-weight: 700;
+}
+
+.hb-tool-subtitle {
+margin: 0 0 1.1rem;
+font-size: 1rem;
+color: #4b5563;
+line-height: 1.5;
+}
+
+.hb-tool-form {
+display: grid;
+gap: 0.9rem;
+margin-bottom: 1.1rem;
+}
+
+.hb-field span {
+display: block;
+font-size: 0.95rem;
+margin-bottom: 0.3rem;
+color: #374151;
+}
+
+.hb-field input,
+.hb-field select {
+width: 100%;
+border-radius: 0.75rem;
+border: 1px solid #d1d5db;
+padding: 0.7rem 0.9rem;
+font-size: 1rem;
+outline: none;
+transition: border-color 0.15s, box-shadow 0.15s;
+background: #ffffff;
+}
+
+.hb-field input:focus,
+.hb-field select:focus {
+border-color: #34d399;
+box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.4);
+}
+
+.hb-calc-btn {
+margin-top: 0.25rem;
+width: 100%;
+border: none;
+border-radius: 999px;
+padding: 0.8rem 1.1rem;
+font-size: 0.98rem;
+font-weight: 600;
+cursor: pointer;
+background: linear-gradient(135deg, #34d399, #22c55e);
+color: #ffffff;
+}
+
+.hb-result {
+border-radius: 0.9rem;
+padding: 0.9rem 1rem;
+background: #ecfdf5;
+font-size: 0.95rem;
+margin-bottom: 0.9rem;
+line-height: 1.45;
+}
+
+.hb-result-main {
+margin: 0 0 0.3rem;
+}
+
+.hb-result-sub {
+margin: 0;
+color: #047857;
+}
+
+/* NEW: Preview library (keeps the same calm card language) */
+.hb-preview {
+border-radius: 0.9rem;
+padding: 1rem 1.05rem;
+background: #f9fafb;
+font-size: 0.95rem;
+line-height: 1.5;
+display: flex;
+flex-direction: column;
+gap: 0.8rem;
+margin-bottom: 0.9rem;
+border: 1px solid rgba(17,24,39,0.06);
+}
+
+.hb-preview h4{
+margin: 0;
+font-size: 0.95rem;
+font-weight: 800;
+color: #111827;
+}
+
+.hb-preview p{
+margin: 0;
+color: #374151;
+}
+
+.hb-preview-grid{
+display: grid;
+gap: 0.7rem;
+}
+
+.hb-preview-item{
+background: #ffffff;
+border: 1px solid rgba(17,24,39,0.08);
+border-radius: 0.85rem;
+padding: 0.85rem 0.9rem;
+display: flex;
+flex-direction: column;
+gap: 0.35rem;
+}
+
+.hb-preview-kicker{
+font-size: 0.82rem;
+font-weight: 700;
+color: #065f46;
+letter-spacing: .02em;
+}
+
+.hb-preview-title{
+font-size: 0.95rem;
+font-weight: 800;
+color: #0f172a;
+}
+
+.hb-preview-desc{
+font-size: 0.92rem;
+color: #4b5563;
+}
+
+.hb-preview-link{
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 0.1rem;
+font-size: 0.92rem;
+font-weight: 700;
+text-decoration: none;
+color: #0f766e;
+}
+
+.hb-preview-link:hover{ text-decoration: underline; }
+
+.hb-cta {
+padding: 1rem 1.05rem;
+border-radius: 0.9rem;
+background: #f9fafb;
+font-size: 0.95rem;
+line-height: 1.5;
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+
+.hb-cta-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0.55rem 1.1rem;
+border-radius: 999px;
+font-size: 0.95rem;
+font-weight: 600;
+text-decoration: none;
+background: #111827;
+color: #ffffff;
+white-space: nowrap;
+}
+
+/* NEW: 7-DAY TRIAL CTA */
+.hb-trial {
+margin-top: 0.9rem;
+padding: 0.95rem 1.05rem;
+border-radius: 0.9rem;
+background: #ecfdf5;
+font-size: 0.95rem;
+line-height: 1.5;
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+}
+
+.hb-trial p {
+margin: 0;
+}
+
+.hb-trial-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0.7rem 1.2rem;
+border-radius: 999px;
+font-size: 0.96rem;
+font-weight: 600;
+text-decoration: none;
+background: linear-gradient(135deg, #73d5ae, #53bde0);
+color: #043428;
+box-shadow: 0 10px 24px rgba(12, 57, 45, 0.18);
+border: none;
+cursor: pointer;
+transition: transform 0.06s ease, box-shadow 0.12s ease, opacity 0.1s ease;
+}
+
+.hb-trial-btn:hover {
+transform: translateY(-1px);
+box-shadow: 0 16px 36px rgba(12, 57, 45, 0.25);
+}
+
+.hb-disclaimer {
+margin-top: 0.7rem;
+font-size: 0.8rem;
+line-height: 1.5;
+color: #6b7280;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+font-size:12px;
+color:var(--text-muted);
+margin-top:20px;
+opacity:.9;
+}
+
+@media (max-width:640px){
+body{
+padding:10px;
+}
+.page{
+max-width:100%;
+margin:0 0 34px;
+}
+.hero{
+padding:22px 16px 24px;
+}
+.section-card{
+padding:18px 14px 20px;
+}
+.hero-sub{
+max-width:none;
+}
+.hb-trial-btn {
+width: 100%;
+}
+.hb-mini-tool{
+padding: 1.5rem 1.3rem;
+}
+}
+
+/* NEW: Mini price compare (3-store) */
+.hb-compare{
+  background:#ffffff;
+  border:1px solid rgba(17,24,39,0.08);
+  border-radius:0.85rem;
+  padding:0.85rem 0.9rem;
+  display:flex;
+  flex-direction:column;
+  gap:0.55rem;
+}
+.hb-compare-head{
+  display:flex;
+  flex-direction:column;
+  gap:0.2rem;
+}
+.hb-compare-title{
+  font-size:0.95rem;
+  font-weight:800;
+  color:#0f172a;
+}
+.hb-compare-desc{
+  font-size:0.92rem;
+  color:#4b5563;
+}
+.hb-compare-steps{
+  font-size:0.9rem;
+  color:#6b7280;
+  line-height:1.45;
+}
+.hb-compare-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.9rem;
+}
+.hb-compare-table th,
+.hb-compare-table td{
+  padding:0.45rem 0.35rem;
+  border-bottom:1px solid rgba(17,24,39,0.08);
+  text-align:left;
+}
+.hb-compare-table th{
+  font-size:0.78rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#6b7280;
+}
+.hb-row-best{
+  background:#ecfdf5;
+  border-radius:0.6rem;
+}
+.hb-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:0.25rem 0.55rem;
+  border-radius:999px;
+  background:#ecfdf5;
+  color:#047857;
+  font-size:0.78rem;
+  font-weight:800;
+  width:fit-content;
+}
+.hb-buy-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:0.25rem;
+}
+.hb-buy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0.55rem 0.95rem;
+  border-radius:999px;
+  font-size:0.92rem;
+  font-weight:700;
+  text-decoration:none;
+  background:#111827;
+  color:#ffffff;
+  white-space:nowrap;
+}
+.hb-buy.secondary{
+  background:#f3f4f6;
+  color:#111827;
+  border:1px solid rgba(17,24,39,0.12);
+}
+
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<!-- HERO -->
+<header class="hero" id="top">
+<div class="hero-inner">
+<div class="logo-pill">
+<span>HEALTHY BUCK</span>
+<span>Private Daily-Life Membership</span>
+</div>
+
+<h1>
+Private tools for clearer everyday decisions — about food, health, and routines.
+</h1>
+
+<p class="hero-sub">
+Healthy Buck is a private, on-device toolkit that helps you compare options, see reality, and decide what to do next —
+without accounts, scoring, or behavior-shaping algorithms. Members use it for meals, shopping, supplements, planning,
+and simple tracking — all staying on your own device.
+</p>
+
+<div class="hero-ctas">
+<a class="btn btn-primary" href="#hb-calorie-tool">
+See a private example ↓
+</a>
+
+<a class="btn btn-secondary" href="#hb-trial">
+Try it free
+</a>
+</div>
+
+<div class="mini-note">
+Below is one public example. Members get private daily tools • Veteran-led • No accounts • No tracking • Everything stays on your device
+</div>
+</div>
+</header>
+
+
+<!-- DEMO FRAMING CARD -->
+<section id="demo-framing">
+  <div class="section-card" style="max-width:540px;margin:24px auto 0;">
+    <h2 class="section-title">A quick public sample</h2>
+    <p class="section-lead" style="margin-bottom:0;">
+      What you see below is a single public walkthrough — not the full Healthy Buck system.
+      <br><br>
+      It exists so you can feel the format: <strong>simple inputs → clear outputs → your decision</strong>,
+      without signing up or being tracked.
+      <br><br>
+      Members use a wider library of private, on-device tools across food, shopping, supplements,
+      planning, and tracking.
+      <br><br>
+      <em style="color:#54706a;">Think of it as a sample, not a summary.</em>
+    </p>
+  </div>
+</section>
+
+
+<!-- DEMO SECTION -->
+<section id="demo">
+<div class="section-card" style="max-width:540px;margin:24px auto 0;">
+<h2 class="section-title">See one decision-support example</h2>
+<p class="section-lead">
+This small demo shows how Healthy Buck tools work: low-noise, practical, and built for clarity — not scoring.
+Members get private planners, trackers, directories, and other interactive helpers that stay on their own device.
+</p>
+
+<!-- MINI TOOL -->
+<div class="hb-mini-tool" id="hb-calorie-tool">
+<h3 class="hb-tool-title">Calorie &amp; weight forecast (rough estimate)</h3>
+<p class="hb-tool-subtitle">
+Use this as a quick reality check on pace. No accounts, no saving — just a simple estimate to help you plan.
+</p>
+
+<form class="hb-tool-form" onsubmit="return false;">
+<label class="hb-field">
+<span>Current weight (lb)</span>
+<input type="number" id="hb-current" min="50" max="800" step="1" placeholder="180" required />
+</label>
+
+<label class="hb-field">
+<span>Goal weight (lb)</span>
+<input type="number" id="hb-goal" min="50" max="800" step="1" placeholder="160" required />
+</label>
+
+<label class="hb-field">
+<span>Target loss per week</span>
+<select id="hb-pace">
+<option value="0.5">0.5 lb / week (gentle)</option>
+<option value="1">1 lb / week (steady)</option>
+<option value="1.5">1.5 lb / week (faster)</option>
+</select>
+</label>
+
+<button type="button" class="hb-calc-btn" onclick="hbCalcForecast()">See my forecast</button>
+</form>
+
+<div class="hb-result" id="hb-result" style="display:none;">
+<p class="hb-result-main">
+If your weight changes by <span id="hb-pace-text"></span> each week, it may take about
+<strong><span id="hb-weeks"></span> weeks</strong> to reach this goal.
+</p>
+<p class="hb-result-sub">
+That’s a rough estimated daily calorie deficit of about
+<strong><span id="hb-deficit"></span> calories</strong>.
+</p>
+</div>
+
+<!-- NEW: Preview library (3 examples) -->
+
+<div class="hb-preview" id="hb-preview-library">
+  <h4>A walkthrough demo</h4>
+  <p style="color:#6b7280">
+    Here’s what this kind of tool does, step by step — quietly, without accounts or tracking.
+  </p>
+
+  <div class="hb-preview-grid">
+    <div class="hb-compare">
+      <div class="hb-compare-head">
+        <div class="hb-preview-kicker">Step 1</div>
+        <div class="hb-compare-title">Pick one everyday item</div>
+        <div class="hb-compare-desc">Below are 3 examples. Each compares online prices across Walmart, Amazon, and Target.</div>
+      </div>
+      <div class="hb-compare-steps">
+        <div><strong>Step 2:</strong> We highlight the lowest price.</div>
+        <div><strong>Step 3:</strong> We show how much extra you’d pay at the other stores.</div>
+        <div><strong>Step 4:</strong> You can click through to buy — or just use it as a quick reality check.</div>
+      </div>
+    </div>
+
+    <div class="hb-compare" data-product="allulose">
+      <div class="hb-compare-head">
+        <div class="hb-preview-kicker">Example 1</div>
+        <div class="hb-compare-title">Allulose (natural sweetener)</div>
+        <div class="hb-compare-desc">A “small swap” example that can reduce friction without feeling like a diet.</div>
+      </div>
+      <div class="hb-pill" id="best-pill-allulose" style="display:none;"></div>
+      <table class="hb-compare-table" aria-label="Allulose price comparison">
+        <thead>
+          <tr><th>Store</th><th>Price</th><th>Extra vs best</th></tr>
+        </thead>
+        <tbody id="rows-allulose"></tbody>
+      </table>
+      <div class="hb-buy-row" id="buys-allulose"></div>
+    </div>
+
+    <div class="hb-compare" data-product="spice">
+      <div class="hb-compare-head">
+        <div class="hb-preview-kicker">Example 2</div>
+        <div class="hb-compare-title">Chili crisp (add-a-kick staple)</div>
+        <div class="hb-compare-desc">A flavor “lever” that makes simple food feel worth eating again.</div>
+      </div>
+      <div class="hb-pill" id="best-pill-spice" style="display:none;"></div>
+      <table class="hb-compare-table" aria-label="Chili crisp price comparison">
+        <thead>
+          <tr><th>Store</th><th>Price</th><th>Extra vs best</th></tr>
+        </thead>
+        <tbody id="rows-spice"></tbody>
+      </table>
+      <div class="hb-buy-row" id="buys-spice"></div>
+    </div>
+
+    <div class="hb-compare" data-product="hemp">
+      <div class="hb-compare-head">
+        <div class="hb-preview-kicker">Example 3</div>
+        <div class="hb-compare-title">Hemp seeds (rice alternative)</div>
+        <div class="hb-compare-desc">A time-saving “shortcut” item for busy days (and a simple way to change the base).</div>
+      </div>
+      <div class="hb-pill" id="best-pill-hemp" style="display:none;"></div>
+      <table class="hb-compare-table" aria-label="Hemp seeds price comparison">
+        <thead>
+          <tr><th>Store</th><th>Price</th><th>Extra vs best</th></tr>
+        </thead>
+        <tbody id="rows-hemp"></tbody>
+      </table>
+      <div class="hb-buy-row" id="buys-hemp"></div>
+    </div>
+
+    <div class="hb-preview-item" style="gap:0.55rem">
+      <div class="hb-preview-kicker">Read more</div>
+      <div class="hb-preview-title">Want the background behind these examples?</div>
+      <div class="hb-preview-desc">If you’d like the calm “why” behind the picks, these posts explain the thinking.</div>
+      <a class="hb-preview-link" href="https://healthybuck.substack.com/p/the-sweet-science-of-saving" target="_blank" rel="noopener noreferrer">The Sweet Science of Saving →</a>
+      <a class="hb-preview-link" href="https://healthybuck.substack.com/p/add-a-kick-gain-a-benefit" target="_blank" rel="noopener noreferrer">Add a Kick, Gain a Benefit →</a>
+      <a class="hb-preview-link" href="https://healthybuck.substack.com/p/the-easiest-and-tastiest-1-minute" target="_blank" rel="noopener noreferrer">The easiest &amp; tastiest 1‑minute… →</a>
+    </div>
+  </div>
+</div>
+
+
+<div class="hb-cta">
+<p>
+Inside the Healthy Buck members area, tools like this sit next to private trackers, planners,
+price checks, and quick-reference directories. Together, they help you compare options, spot patterns,
+and make clearer day-to-day decisions — without being watched, scored, or nudged by algorithms.
+</p>
+<a href="#top" class="hb-cta-btn">
+Learn how membership works
+</a>
+</div>
+
+<!-- 7-DAY FREE TRIAL CTA -->
+<div class="hb-trial" id="hb-trial">
+<p>
+Want tools like this supporting you every day? You can look around the members area first.
+</p>
+<a
+href="https://healthybuck.substack.com/subscribe?simple=true"
+class="hb-trial-btn"
+target="_blank"
+rel="noopener noreferrer"
+>
+Start your 7-day free trial
+</a>
+</div>
+
+<p class="hb-disclaimer">
+This is a rough awareness tool, not medical advice. It doesn’t replace a clinician, dietitian, or your
+existing care plan. Talk with your clinician before making big changes to food, movement, or medication.
+</p>
+</div>
+</div>
+</section>
+
+<p class="footer">
+© <span id="year"></span> The Healthy Buck • Private daily-life membership
+</p>
+
+</main>
+
+<script>
+// footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// mini tool logic
+(function () {
+window.hbCalcForecast = function () {
+var current = parseFloat(document.getElementById("hb-current").value);
+var goal = parseFloat(document.getElementById("hb-goal").value);
+var pace = parseFloat(document.getElementById("hb-pace").value);
+
+if (!current || !goal || current <= goal) {
+alert("Please enter a current weight that’s higher than your goal.");
+return;
+}
+
+var toLose = current - goal; // lb
+var weeks = Math.ceil(toLose / pace);
+var dailyDeficit = Math.round((pace * 3500) / 7); // kcal/day
+
+document.getElementById("hb-pace-text").textContent = pace + " lb";
+document.getElementById("hb-weeks").textContent = weeks;
+document.getElementById("hb-deficit").textContent = dailyDeficit;
+
+document.getElementById("hb-result").style.display = "block";
+};
+})();
+
+// --- Mini 3-store compare demo (Walmart, Amazon, Target)
+// NOTE: Prices are sample placeholders to demonstrate the experience.
+// Swap these with your real weekly pulls whenever you're ready.
+(function(){
+  const STORES = {
+    walmart: { label: "Walmart" },
+    amazon: { label: "Amazon" },
+    target: { label: "Target" }
+  };
+
+  const FEATURED = {
+    allulose: {
+      unit: "example pack",
+      stores: {
+        walmart: { price: 8.98, link: "https://www.walmart.com/search?q=allulose" },
+        amazon:  { price: 9.49, link: "https://www.amazon.com/s?k=allulose" },
+        target:  { price: 10.29, link: "https://www.target.com/s?searchTerm=allulose" }
+      }
+    },
+    spice: {
+      unit: "example jar",
+      stores: {
+        walmart: { price: 7.48, link: "https://www.walmart.com/search?q=chili+crisp" },
+        amazon:  { price: 8.19, link: "https://www.amazon.com/s?k=chili+crisp" },
+        target:  { price: 8.99, link: "https://www.target.com/s?searchTerm=chili+crisp" }
+      }
+    },
+    hemp: {
+      unit: "example bag",
+      stores: {
+        walmart: { price: 6.84, link: "https://www.walmart.com/search?q=hemp+seeds" },
+        amazon:  { price: 7.39, link: "https://www.amazon.com/s?k=hemp+seeds" },
+        target:  { price: 7.99, link: "https://www.target.com/s?searchTerm=hemp+seeds" }
+      }
+    }
+  };
+
+  function bestStore(stores){
+    const entries = Object.entries(stores).filter(([,v]) => v && typeof v.price === "number");
+    if(!entries.length) return null;
+    return entries.reduce((best, cur) => cur[1].price < best[1].price ? cur : best, entries[0]);
+  }
+
+  function renderCompare(key){
+    const data = FEATURED[key];
+    if(!data) return;
+
+    const best = bestStore(data.stores);
+    if(!best) return;
+
+    const bestKey = best[0];
+    const bestPrice = best[1].price;
+
+    const rowsEl = document.getElementById(`rows-${key}`);
+    const buysEl = document.getElementById(`buys-${key}`);
+    const pillEl = document.getElementById(`best-pill-${key}`);
+
+    if(!rowsEl || !buysEl || !pillEl) return;
+
+    // pill
+    pillEl.style.display = "inline-flex";
+    pillEl.textContent = `Best right now: $${bestPrice.toFixed(2)} at ${STORES[bestKey].label}`;
+
+    // rows (sorted)
+    const rows = Object.entries(data.stores)
+      .map(([k,v]) => ({ key:k, price:v.price, link:v.link, diff: +(v.price - bestPrice).toFixed(2) }))
+      .sort((a,b)=>a.price-b.price);
+
+    rowsEl.innerHTML = "";
+    rows.forEach(r=>{
+      const tr = document.createElement("tr");
+      if(r.diff === 0) tr.className = "hb-row-best";
+      const diffText = r.diff === 0 ? "—" : `+$${r.diff.toFixed(2)}`;
+      tr.innerHTML = `<td>${STORES[r.key].label}</td><td>$${r.price.toFixed(2)}</td><td>${diffText}</td>`;
+      rowsEl.appendChild(tr);
+    });
+
+    // buy buttons
+    buysEl.innerHTML = "";
+    rows.forEach(r=>{
+      const a = document.createElement("a");
+      a.href = r.link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "hb-buy" + (r.diff === 0 ? "" : " secondary");
+      a.textContent = r.diff === 0 ? `Buy at ${STORES[r.key].label}` : `${STORES[r.key].label}`;
+      buysEl.appendChild(a);
+    });
+  }
+
+  // render all three
+  Object.keys(FEATURED).forEach(renderCompare);
+})();
+
+</script>
+
+</body>
+</html>
