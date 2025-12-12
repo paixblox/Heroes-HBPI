@@ -830,6 +830,30 @@ document.getElementById("hb-result").style.display = "block";
   Object.keys(FEATURED).forEach(renderCompare);
 })();
 
+
+// --- Smooth internal scrolling (Carrd/iframe-safe)
+(function(){
+  function bindScroll(selector){
+    document.querySelectorAll(selector).forEach(function(a){
+      var href = a.getAttribute("href") || "";
+      if(!href.startsWith("#") || href.length < 2) return;
+      var id = href.slice(1);
+      var target = document.getElementById(id);
+      if(!target) return;
+
+      a.addEventListener("click", function(e){
+        // Carrd/iframe sometimes swallows hash scrolling; force it.
+        e.preventDefault();
+        try { history.replaceState(null, "", "#" + id); } catch(_) {}
+        target.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+  }
+
+  // Bind only the key CTA buttons + any other in-page anchors
+  bindScroll('a.btn[href^="#"], a.hb-cta-btn[href^="#"]');
+})();
+
 </script>
 
 </body>
