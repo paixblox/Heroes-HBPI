@@ -1,859 +1,701 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>The Healthy Buck • Private Daily-Life Membership</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Healthy Buck • Tools Preview</title>
 
 <style>
-:root {
---bg-top: #c9f1f5;
---bg-bottom: #bfe4d9;
---card-bg: rgba(255,255,255,0.94);
---card-border: rgba(255,255,255,0.7);
---text-main: #204c3b;
---text-muted: #54706a;
---accent-from: #73d5ae;
---accent-to: #53bde0;
---accent-deep: #2e9379;
---shadow-soft: 0 18px 40px rgba(12, 57, 45, 0.18);
---radius-lg: 24px;
---radius-md: 18px;
+:root{
+  --bg-top:#c9f1f5;
+  --bg-bottom:#bfe4d9;
+  --card-bg:rgba(255,255,255,0.94);
+  --card-border:rgba(255,255,255,0.7);
+  --text-main:#204c3b;
+  --text-muted:#54706a;
+  --accent-from:#73d5ae;
+  --accent-to:#53bde0;
+  --shadow-soft:0 18px 40px rgba(12,57,45,0.18);
+  --radius-lg:24px;
+  --ink:#0f172a;
+  --line:rgba(17,24,39,0.08);
 }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text-main);}
+body{background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));padding:18px;}
+.page{max-width:980px;margin:0 auto 44px;}
 
-* { box-sizing:border-box; margin:0; padding:0; }
-html, body {
-height:100%;
-font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-color:var(--text-main);
-scroll-behavior:smooth;
-}
-body {
-background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
-padding:18px;
-}
-.page { max-width:900px; margin:0 auto 44px; }
-
-/* HERO */
-.hero {
-margin-top:14px;
-padding:28px 22px 30px;
-border-radius:var(--radius-lg);
-background:radial-gradient(circle at top left,rgba(255,255,255,0.98),rgba(255,255,255,0.9));
-box-shadow:var(--shadow-soft);
-border:1px solid var(--card-border);
-position:relative;
-overflow:hidden;
+/* Hero */
+.hero{
+  margin-top:14px;
+  padding:28px 22px 18px;
+  border-radius:var(--radius-lg);
+  background:radial-gradient(circle at top left,rgba(255,255,255,0.98),rgba(255,255,255,0.9));
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--card-border);
+  position:relative;
+  overflow:hidden;
 }
 .hero::before{
-content:"";
-position:absolute;
-inset:-40%;
-background:
-radial-gradient(circle at 10% 10%,rgba(115,213,174,.25),transparent 60%),
-radial-gradient(circle at 90% 90%,rgba(83,189,224,.25),transparent 60%);
-opacity:.8;
-pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(115,213,174,.25),transparent 60%),
+    radial-gradient(circle at 90% 90%,rgba(83,189,224,.25),transparent 60%);
+  opacity:.8;
+  pointer-events:none;
 }
 .hero-inner{position:relative;z-index:1;}
 
 .logo-pill{
-display:inline-flex;align-items:center;gap:8px;
-padding:6px 13px;border-radius:999px;
-background:rgba(191,228,217,0.55);
-font-size:13px;color:var(--text-muted);
-margin-bottom:10px;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:999px;
+  background:rgba(191,228,217,0.55);
+  font-size:13px;color:var(--text-muted);
+  margin-bottom:10px;
 }
-.logo-pill span:first-child{
-font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-}
-h1{
-font-size:clamp(32px,4.6vw,44px);
-line-height:1.18;margin-bottom:12px;
-}
+.logo-pill span:first-child{font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.18;margin-bottom:10px;color:var(--ink);}
 .hero-sub{
-font-size:17px;
-line-height:1.55;
-color:var(--text-muted);
-margin-bottom:18px;max-width:36rem;
+  font-size:16px;line-height:1.55;color:var(--text-muted);
+  max-width:58rem;margin-bottom:14px;
+}
+.hero-sub strong{color:var(--ink);}
+
+.tool-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;}
+.chip{
+  appearance:none;border:none;
+  display:inline-flex;align-items:center;
+  padding:9px 12px;border-radius:999px;
+  font-size:13px;font-weight:900;
+  color:#0f172a;
+  background:rgba(255,255,255,0.86);
+  border:1px solid rgba(135,190,174,0.55);
+  cursor:pointer;
+  transition:transform .06s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.chip:hover{transform:translateY(-1px);}
+.chip[aria-pressed="true"]{
+  box-shadow:0 14px 30px rgba(12,57,45,0.16);
+  border-color:rgba(83,189,224,0.6);
+}
+.chip-new{
+  background:linear-gradient(135deg,rgba(115,213,174,0.55),rgba(83,189,224,0.55));
+  border:1px solid rgba(83,189,224,0.45);
 }
 
-.hero-ctas{
-display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;
-}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 10px;}
 .btn{
-appearance:none;border-radius:999px;border:none;
-padding:11px 20px;font-size:15px;font-weight:600;
-cursor:pointer;display:inline-flex;align-items:center;
-justify-content:center;gap:6px;text-decoration:none;
-transition:transform .06s ease,box-shadow .12s ease,opacity .1s ease;
-white-space:nowrap;
+  appearance:none;border:none;border-radius:999px;
+  padding:11px 18px;font-size:15px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  text-decoration:none;white-space:nowrap;
+  transition:transform .06s ease, box-shadow .12s ease;
 }
 .btn-primary{
-background:linear-gradient(135deg,var(--accent-from),var(--accent-to));
-color:#043428;box-shadow:var(--shadow-soft);
+  background:linear-gradient(135deg,var(--accent-from),var(--accent-to));
+  color:#043428;
+  box-shadow:var(--shadow-soft);
 }
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 24px 50px rgba(12,57,45,0.27);}
 .btn-secondary{
-background:rgba(255,255,255,0.9);
-color:var(--accent-deep);
-border:1px solid rgba(135,190,174,0.7);
+  background:rgba(255,255,255,0.9);
+  color:#2e9379;border:1px solid rgba(135,190,174,0.7);
 }
-.mini-note{
-font-size:13px;color:var(--text-muted);margin-top:6px;
-}
+.mini-note{font-size:13px;color:var(--text-muted);}
 
-/* SECTIONS */
-section{margin-top:26px;}
-.section-card{
-background:var(--card-bg);
-border-radius:var(--radius-lg);
-padding:20px 18px 22px;
-box-shadow:var(--shadow-soft);
-border:1px solid var(--card-border);
+/* Preview shell */
+.preview-shell{
+  margin-top:14px;
+  background:rgba(255,255,255,0.92);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 18px 40px rgba(12,57,45,0.14);
+  overflow:hidden;
+  display:none;
 }
-.section-title{
-font-size:20px;
-margin-bottom:8px;
-text-align:center;
+.preview-head{
+  padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid rgba(17,24,39,0.06);
 }
-.section-lead{
-font-size:15px;
-line-height:1.6;
-color:var(--text-muted);
-margin-bottom:14px;
-text-align:center;
+.preview-title{
+  font-weight:950;color:var(--ink);
+  font-size:14px;letter-spacing:.02em;
+  display:flex;align-items:center;gap:10px;
 }
-
-/* MINI TOOL STYLES */
-.hb-mini-tool {
-max-width: 420px;
-margin: 0 auto;
-padding: 1.8rem 2rem;
-border-radius: 1.25rem;
-background: rgba(255, 255, 255, 0.92);
-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-font-size: 1rem;
-}
-
-.hb-tool-title {
-margin: 0 0 0.45rem;
-font-size: 1.3rem;
-font-weight: 700;
-}
-
-.hb-tool-subtitle {
-margin: 0 0 1.1rem;
-font-size: 1rem;
-color: #4b5563;
-line-height: 1.5;
-}
-
-.hb-tool-form {
-display: grid;
-gap: 0.9rem;
-margin-bottom: 1.1rem;
-}
-
-.hb-field span {
-display: block;
-font-size: 0.95rem;
-margin-bottom: 0.3rem;
-color: #374151;
-}
-
-.hb-field input,
-.hb-field select {
-width: 100%;
-border-radius: 0.75rem;
-border: 1px solid #d1d5db;
-padding: 0.7rem 0.9rem;
-font-size: 1rem;
-outline: none;
-transition: border-color 0.15s, box-shadow 0.15s;
-background: #ffffff;
-}
-
-.hb-field input:focus,
-.hb-field select:focus {
-border-color: #34d399;
-box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.4);
-}
-
-.hb-calc-btn {
-margin-top: 0.25rem;
-width: 100%;
-border: none;
-border-radius: 999px;
-padding: 0.8rem 1.1rem;
-font-size: 0.98rem;
-font-weight: 600;
-cursor: pointer;
-background: linear-gradient(135deg, #34d399, #22c55e);
-color: #ffffff;
-}
-
-.hb-result {
-border-radius: 0.9rem;
-padding: 0.9rem 1rem;
-background: #ecfdf5;
-font-size: 0.95rem;
-margin-bottom: 0.9rem;
-line-height: 1.45;
-}
-
-.hb-result-main {
-margin: 0 0 0.3rem;
-}
-
-.hb-result-sub {
-margin: 0;
-color: #047857;
-}
-
-/* NEW: Preview library (keeps the same calm card language) */
-.hb-preview {
-border-radius: 0.9rem;
-padding: 1rem 1.05rem;
-background: #f9fafb;
-font-size: 0.95rem;
-line-height: 1.5;
-display: flex;
-flex-direction: column;
-gap: 0.8rem;
-margin-bottom: 0.9rem;
-border: 1px solid rgba(17,24,39,0.06);
-}
-
-.hb-preview h4{
-margin: 0;
-font-size: 0.95rem;
-font-weight: 800;
-color: #111827;
-}
-
-.hb-preview p{
-margin: 0;
-color: #374151;
-}
-
-.hb-preview-grid{
-display: grid;
-gap: 0.7rem;
-}
-
-.hb-preview-item{
-background: #ffffff;
-border: 1px solid rgba(17,24,39,0.08);
-border-radius: 0.85rem;
-padding: 0.85rem 0.9rem;
-display: flex;
-flex-direction: column;
-gap: 0.35rem;
-}
-
-.hb-preview-kicker{
-font-size: 0.82rem;
-font-weight: 700;
-color: #065f46;
-letter-spacing: .02em;
-}
-
-.hb-preview-title{
-font-size: 0.95rem;
-font-weight: 800;
-color: #0f172a;
-}
-
-.hb-preview-desc{
-font-size: 0.92rem;
-color: #4b5563;
-}
-
-.hb-preview-link{
-display: inline-flex;
-align-items: center;
-gap: 6px;
-margin-top: 0.1rem;
-font-size: 0.92rem;
-font-weight: 700;
-text-decoration: none;
-color: #0f766e;
-}
-
-.hb-preview-link:hover{ text-decoration: underline; }
-
-.hb-cta {
-padding: 1rem 1.05rem;
-border-radius: 0.9rem;
-background: #f9fafb;
-font-size: 0.95rem;
-line-height: 1.5;
-display: flex;
-flex-direction: column;
-gap: 0.5rem;
-}
-
-.hb-cta-btn {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-padding: 0.55rem 1.1rem;
-border-radius: 999px;
-font-size: 0.95rem;
-font-weight: 600;
-text-decoration: none;
-background: #111827;
-color: #ffffff;
-white-space: nowrap;
-}
-
-/* NEW: 7-DAY TRIAL CTA */
-.hb-trial {
-margin-top: 0.9rem;
-padding: 0.95rem 1.05rem;
-border-radius: 0.9rem;
-background: #ecfdf5;
-font-size: 0.95rem;
-line-height: 1.5;
-display: flex;
-flex-direction: column;
-gap: 0.6rem;
-}
-
-.hb-trial p {
-margin: 0;
-}
-
-.hb-trial-btn {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-padding: 0.7rem 1.2rem;
-border-radius: 999px;
-font-size: 0.96rem;
-font-weight: 600;
-text-decoration: none;
-background: linear-gradient(135deg, #73d5ae, #53bde0);
-color: #043428;
-box-shadow: 0 10px 24px rgba(12, 57, 45, 0.18);
-border: none;
-cursor: pointer;
-transition: transform 0.06s ease, box-shadow 0.12s ease, opacity 0.1s ease;
-}
-
-.hb-trial-btn:hover {
-transform: translateY(-1px);
-box-shadow: 0 16px 36px rgba(12, 57, 45, 0.25);
-}
-
-.hb-disclaimer {
-margin-top: 0.7rem;
-font-size: 0.8rem;
-line-height: 1.5;
-color: #6b7280;
-}
-
-/* FOOTER */
-.footer{
-text-align:center;
-font-size:12px;
-color:var(--text-muted);
-margin-top:20px;
-opacity:.9;
-}
-
-@media (max-width:640px){
-body{
-padding:10px;
-}
-.page{
-max-width:100%;
-margin:0 0 34px;
-}
-.hero{
-padding:22px 16px 24px;
-}
-.section-card{
-padding:18px 14px 20px;
-}
-.hero-sub{
-max-width:none;
-}
-.hb-trial-btn {
-width: 100%;
-}
-.hb-mini-tool{
-padding: 1.5rem 1.3rem;
-}
-}
-
-/* NEW: Mini price compare (3-store) */
-.hb-compare{
-  background:#ffffff;
-  border:1px solid rgba(17,24,39,0.08);
-  border-radius:0.85rem;
-  padding:0.85rem 0.9rem;
-  display:flex;
-  flex-direction:column;
-  gap:0.55rem;
-}
-.hb-compare-head{
-  display:flex;
-  flex-direction:column;
-  gap:0.2rem;
-}
-.hb-compare-title{
-  font-size:0.95rem;
-  font-weight:800;
-  color:#0f172a;
-}
-.hb-compare-desc{
-  font-size:0.92rem;
-  color:#4b5563;
-}
-.hb-compare-steps{
-  font-size:0.9rem;
-  color:#6b7280;
-  line-height:1.45;
-}
-.hb-compare-table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:0.9rem;
-}
-.hb-compare-table th,
-.hb-compare-table td{
-  padding:0.45rem 0.35rem;
-  border-bottom:1px solid rgba(17,24,39,0.08);
-  text-align:left;
-}
-.hb-compare-table th{
-  font-size:0.78rem;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:#6b7280;
-}
-.hb-row-best{
-  background:#ecfdf5;
-  border-radius:0.6rem;
-}
-.hb-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:0.25rem 0.55rem;
-  border-radius:999px;
-  background:#ecfdf5;
+.preview-badge{
+  font-size:11px;font-weight:950;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(236,253,245,1);
+  border:1px solid rgba(16,185,129,0.25);
   color:#047857;
-  font-size:0.78rem;
-  font-weight:800;
-  width:fit-content;
 }
-.hb-buy-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:0.25rem;
+.preview-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.pbtn{
+  appearance:none;border:none;border-radius:999px;
+  padding:8px 12px;font-size:13px;font-weight:900;
+  cursor:pointer;white-space:nowrap;
 }
-.hb-buy{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:0.55rem 0.95rem;
-  border-radius:999px;
-  font-size:0.92rem;
-  font-weight:700;
-  text-decoration:none;
-  background:#111827;
-  color:#ffffff;
-  white-space:nowrap;
+.pbtn-light{background:#f3f4f6;border:1px solid rgba(17,24,39,0.10);color:#111827;}
+.pbtn-dark{background:#111827;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+
+.preview-body{padding:12px;}
+.preview-frame-wrap{
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(17,24,39,0.03);
+  border:1px solid rgba(17,24,39,0.08);
 }
-.hb-buy.secondary{
-  background:#f3f4f6;
-  color:#111827;
-  border:1px solid rgba(17,24,39,0.12);
+.preview-frame{
+  width:100%;
+  max-width:460px;
+  height:760px;
+  border:0;
+  display:block;
+  margin:0 auto;
+  background:#fff;
 }
 
+/* Demo hint */
+.demo-hint{
+  margin-top:10px;
+  font-size:12px;
+  color:#475569;
+  line-height:1.45;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#f8fafc;
+  border:1px solid rgba(15,23,42,0.06);
+}
+.demo-dot{
+  width:9px;height:9px;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent-from),var(--accent-to));
+  margin-top:4px;
+  flex:0 0 auto;
+}
+
+.section-card{
+  margin-top:22px;
+  background:var(--card-bg);
+  border-radius:var(--radius-lg);
+  padding:18px 16px;
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--card-border);
+  text-align:center;
+}
+.section-title{font-size:20px;margin-bottom:8px;color:var(--ink);}
+.section-lead{font-size:15px;line-height:1.6;color:var(--text-muted);}
+
+.footer{
+  text-align:center;
+  font-size:12px;color:var(--text-muted);
+  margin-top:20px;opacity:.9;
+}
+
+
+/* Value grid */
+.value-grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:12px;
+  margin:16px 0 8px;
+}
+.value-card{
+  grid-column: span 6;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(15,23,42,0.10);
+  border-radius: 16px;
+  padding: 12px 12px 12px;
+  box-shadow: 0 10px 24px rgba(2,8,23,0.08);
+}
+.value-card h3{
+  margin:0 0 6px;
+  font-size:14px;
+  letter-spacing:.2px;
+}
+.value-card p{
+  margin:0;
+  font-size:13px;
+  color: var(--text-muted);
+  line-height:1.5;
+}
+@media(max-width:720px){
+  .value-card{ grid-column: span 12; }
+}
+
+@media(max-width:640px){
+  body{padding:10px;}
+  .hero{padding:22px 16px 16px;}
+  .preview-frame{height:78vh;max-width:98vw;}
+}
 </style>
 </head>
 
 <body>
 <main class="page">
 
-<!-- HERO -->
 <header class="hero" id="top">
-<div class="hero-inner">
-<div class="logo-pill">
-<span>HEALTHY BUCK</span>
-<span>Private Daily-Life Membership</span>
-</div>
+  <div class="hero-inner">
+    <div class="logo-pill">
+      <span>HEALTHY BUCK</span>
+      <span>Private Daily-Life Membership</span>
+    </div>
 
-<h1>
-Private tools for clearer everyday decisions — about nutrition, health, and routines.
-</h1>
+    <h1>Interactive previews of member tools</h1>
+    <p class="hero-sub">
+      Tap a tool to see a <strong>public preview</strong> — just <strong>two sample functions</strong> from each tool.
+      These are examples of the many tools inside the membership (the full toolset is available to subscribers).
+    
+    <div class="value-grid" aria-label="What members get">
+      <div class="value-card">
+        <h3>Weekly newsletter + routine prompts</h3>
+        <p>New posts each week, plus simple check-ins you can copy into your journal and tools.</p>
+      </div>
+      <div class="value-card">
+        <h3>Monthly digital products</h3>
+        <p>Deep-dive guides like the <strong>GLP‑1 Support Directory</strong> and <strong>Immune / Antibodies Directory</strong> delivered separately from the weekly newsletter.</p>
+      </div>
+      <div class="value-card">
+        <h3>Private interactive tools (members-only)</h3>
+        <p>Tools for breath, sleep timing, workouts, progress tracking, recipes, and more — designed for daily use.</p>
+      </div>
+      <div class="value-card">
+        <h3>Simple + private by design</h3>
+        <p>Runs in your browser. No accounts, no tracking, and your entries stay on your device unless you choose to share.</p>
+      </div>
+    </div>
 
-<p class="hero-sub">
-Healthy Buck is a private, on-device platform that helps you compare options, see reality, and decide what to do next —
-without accounts, scoring, or behavior-shaping algorithms. Members use it for meals, shopping, supplements, planning,
-and simple tracking — all staying on your own device.
-</p>
 
-<div class="hero-ctas">
-<a class="btn btn-primary" href="#hb-calorie-tool">
-See a private example ↓
-</a>
+    </p>
 
-<a class="btn btn-secondary" href="#hb-trial">
-Try it free
-</a>
-</div>
+    <div class="tool-chips" aria-label="Tool previews">
+      <button class="chip chip-new" type="button" data-tool="modern" aria-pressed="false">Modern Health Tool</button>
+      <button class="chip" type="button" data-tool="diabetic" aria-pressed="false">Diabetic &amp; Hypertension Companion</button>
+    </div>
 
-<div class="mini-note">
-Below is one public example. Members get private daily tools • Veteran-led • No accounts • No tracking • Everything stays on your device
-</div>
-</div>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://healthybuck.substack.com/subscribe?simple=true" target="_blank" rel="noopener noreferrer">Subscribe to unlock all tools</a>
+      <a class="btn btn-secondary" href="#tools">See what’s included ↓</a>
+    </div>
+
+    <div class="mini-note">No accounts • No tracking • Runs locally on your device</div>
+
+    <!-- Preview -->
+    <section class="preview-shell" id="previewShell" aria-live="polite">
+      <div class="preview-head">
+        <div class="preview-title">
+          <span id="previewTitle">Tool preview</span>
+          <span class="preview-badge" id="previewBadge">Limited preview</span>
+        </div>
+        <div class="preview-actions">
+          <button class="pbtn pbtn-light" id="backToChipsBtn" type="button">Choose another preview</button>
+          <button class="pbtn pbtn-light" id="replayBtn" type="button">Replay preview</button>
+          <a class="pbtn pbtn-dark" id="subscribeBtn" href="https://healthybuck.substack.com/subscribe?simple=true" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-frame-wrap">
+          <iframe
+            id="toolFrame"
+            class="preview-frame"
+            sandbox="allow-scripts allow-same-origin"
+            title="Tool preview frame"
+          ></iframe>
+        </div>
+
+        <div class="demo-hint" id="demoHint">
+          <div class="demo-dot"></div>
+          <div id="demoHintText">Choose a tool to start the preview.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </header>
 
+<span id="tools" style="position:relative; top:-1px; display:block; height:0; overflow:hidden;" aria-hidden="true"></span>
 
-<!-- DEMO FRAMING CARD -->
-<section id="demo-framing">
-  <div class="section-card" style="max-width:540px;margin:24px auto 0;">
-    <h2 class="section-title">A quick public sample</h2>
-    <p class="section-lead" style="margin-bottom:0;">
-      What you see below is a single public walkthrough — not the full Healthy Buck system.
-      <br><br>
-      It exists so you can feel the format: <strong>simple inputs → clear outputs → your decision</strong>,
-      without signing up or being tracked.
-      <br><br>
-      Members use a wider library of private, on-device tools across food, shopping, supplements,
-      planning, and tracking.
-      <br><br>
-      <em style="color:#54706a;">Think of it as a sample, not a summary.</em>
-    </p>
-  </div>
-</section>
-
-
-<!-- DEMO SECTION -->
-<section id="demo">
-<div class="section-card" style="max-width:540px;margin:24px auto 0;">
-<h2 class="section-title">See one decision-support example</h2>
-<p class="section-lead">
-This small demo shows how Healthy Buck tools work: low-noise, practical, and built for clarity — not scoring.
-Members get private planners, trackers, directories, and other interactive helpers that stay on their own device.
-</p>
-
-<!-- MINI TOOL -->
-<div class="hb-mini-tool" id="hb-calorie-tool">
-<h3 class="hb-tool-title">Calorie &amp; weight forecast (rough estimate)</h3>
-<p class="hb-tool-subtitle">
-Use this as a quick reality check on pace. No accounts, no saving — just a simple estimate to help you plan.
-</p>
-
-<form class="hb-tool-form" onsubmit="return false;">
-<label class="hb-field">
-<span>Current weight (lb)</span>
-<input type="number" id="hb-current" min="50" max="800" step="1" placeholder="180" required />
-</label>
-
-<label class="hb-field">
-<span>Goal weight (lb)</span>
-<input type="number" id="hb-goal" min="50" max="800" step="1" placeholder="160" required />
-</label>
-
-<label class="hb-field">
-<span>Target loss per week</span>
-<select id="hb-pace">
-<option value="0.5">0.5 lb / week (gentle)</option>
-<option value="1">1 lb / week (steady)</option>
-<option value="1.5">1.5 lb / week (faster)</option>
-</select>
-</label>
-
-<button type="button" class="hb-calc-btn" onclick="hbCalcForecast()">See my forecast</button>
-</form>
-
-<div class="hb-result" id="hb-result" style="display:none;">
-<p class="hb-result-main">
-If your weight changes by <span id="hb-pace-text"></span> each week, it may take about
-<strong><span id="hb-weeks"></span> weeks</strong> to reach this goal.
-</p>
-<p class="hb-result-sub">
-That’s a rough estimated daily calorie deficit of about
-<strong><span id="hb-deficit"></span> calories</strong>.
-</p>
-</div>
-
-<!-- NEW: Preview library (3 examples) -->
-
-<div class="hb-preview" id="hb-preview-library">
-  <h4>A walkthrough demo</h4>
-  <p style="color:#6b7280">
-    Here’s what this kind of tool does, step by step — quietly, without accounts or tracking.
+<section class="section-card">
+  <h2 class="section-title">A growing library of private, working tools</h2>
+  <p class="section-lead">
+    What you see above is a teaser — two sample functions from each tool, with a guided click-through.
+    Members unlock full tools, full features, and the broader tool library.
   </p>
-
-  <div class="hb-preview-grid">
-    <div class="hb-compare">
-      <div class="hb-compare-head">
-        <div class="hb-preview-kicker">Step 1</div>
-        <div class="hb-compare-title">Pick one everyday item</div>
-        <div class="hb-compare-desc">Below are 3 examples. Each compares online prices across Walmart, Amazon, and Target.</div>
-      </div>
-      <div class="hb-compare-steps">
-        <div><strong>Step 2:</strong> We highlight the lowest price.</div>
-        <div><strong>Step 3:</strong> We show how much extra you’d pay at the other stores.</div>
-        <div><strong>Step 4:</strong> You can click through to buy — or just use it as a quick reality check.</div>
-      </div>
-    </div>
-
-    <div class="hb-compare" data-product="allulose">
-      <div class="hb-compare-head">
-        <div class="hb-preview-kicker">Example 1</div>
-        <div class="hb-compare-title">Allulose (natural sweetener)</div>
-        <div class="hb-compare-desc">A “small swap” example that can reduce friction without feeling like a diet.</div>
-      </div>
-      <div class="hb-pill" id="best-pill-allulose" style="display:none;"></div>
-      <table class="hb-compare-table" aria-label="Allulose price comparison">
-        <thead>
-          <tr><th>Store</th><th>Price</th><th>Extra vs best</th></tr>
-        </thead>
-        <tbody id="rows-allulose"></tbody>
-      </table>
-      <div class="hb-buy-row" id="buys-allulose"></div>
-    </div>
-
-    <div class="hb-compare" data-product="spice">
-      <div class="hb-compare-head">
-        <div class="hb-preview-kicker">Example 2</div>
-        <div class="hb-compare-title">Chili crisp (add-a-kick staple)</div>
-        <div class="hb-compare-desc">A flavor “lever” that makes simple food feel worth eating again.</div>
-      </div>
-      <div class="hb-pill" id="best-pill-spice" style="display:none;"></div>
-      <table class="hb-compare-table" aria-label="Chili crisp price comparison">
-        <thead>
-          <tr><th>Store</th><th>Price</th><th>Extra vs best</th></tr>
-        </thead>
-        <tbody id="rows-spice"></tbody>
-      </table>
-      <div class="hb-buy-row" id="buys-spice"></div>
-    </div>
-
-    <div class="hb-compare" data-product="hemp">
-      <div class="hb-compare-head">
-        <div class="hb-preview-kicker">Example 3</div>
-        <div class="hb-compare-title">Hemp seeds (rice alternative)</div>
-        <div class="hb-compare-desc">A time-saving “shortcut” item for busy days (and a simple way to change the base).</div>
-      </div>
-      <div class="hb-pill" id="best-pill-hemp" style="display:none;"></div>
-      <table class="hb-compare-table" aria-label="Hemp seeds price comparison">
-        <thead>
-          <tr><th>Store</th><th>Price</th><th>Extra vs best</th></tr>
-        </thead>
-        <tbody id="rows-hemp"></tbody>
-      </table>
-      <div class="hb-buy-row" id="buys-hemp"></div>
-    </div>
-
-    <div class="hb-preview-item" style="gap:0.55rem">
-      <div class="hb-preview-kicker">Read more</div>
-      <div class="hb-preview-title">Want the background behind these examples?</div>
-      <div class="hb-preview-desc">If you’d like the calm “why” behind the picks, these posts explain the thinking.</div>
-      <a class="hb-preview-link" href="https://healthybuck.substack.com/p/the-sweet-science-of-saving" target="_blank" rel="noopener noreferrer">The Sweet Science of Saving →</a>
-      <a class="hb-preview-link" href="https://healthybuck.substack.com/p/add-a-kick-gain-a-benefit" target="_blank" rel="noopener noreferrer">Add a Kick, Gain a Benefit →</a>
-      <a class="hb-preview-link" href="https://healthybuck.substack.com/p/the-easiest-and-tastiest-1-minute" target="_blank" rel="noopener noreferrer">The easiest &amp; tastiest 1‑minute… →</a>
-    </div>
-  </div>
-</div>
-
-
-<div class="hb-cta">
-<p>
-Inside the Healthy Buck members area, tools like this sit next to private trackers, planners,
-price checks, and quick-reference directories. Together, they help you compare options, spot patterns,
-and make clearer day-to-day decisions — without being watched, scored, or nudged by algorithms.
-</p>
-<a href="#top" class="hb-cta-btn">
-Learn how membership works
-</a>
-</div>
-
-<!-- 7-DAY FREE TRIAL CTA -->
-<div class="hb-trial" id="hb-trial">
-<p>
-Want tools like this supporting you every day? You can look around the members area first.
-</p>
-<a
-href="https://healthybuck.substack.com/subscribe?simple=true"
-class="hb-trial-btn"
-target="_blank"
-rel="noopener noreferrer"
->
-Start your 7-day free trial
-</a>
-</div>
-
-<p class="hb-disclaimer">
-This is a rough awareness tool, not medical advice. It doesn’t replace a clinician, dietitian, or your
-existing care plan. Talk with your clinician before making big changes to food, movement, or medication.
-</p>
-</div>
-</div>
 </section>
 
-<p class="footer">
-© <span id="year"></span> The Healthy Buck • Private daily-life membership
-</p>
+<p class="footer">© <span id="year"></span> The Healthy Buck • Private daily-life membership</p>
 
 </main>
 
 <script>
-// footer year
+/* footer year */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// mini tool logic
-(function () {
-window.hbCalcForecast = function () {
-var current = parseFloat(document.getElementById("hb-current").value);
-var goal = parseFloat(document.getElementById("hb-goal").value);
-var pace = parseFloat(document.getElementById("hb-pace").value);
+/* -------------------------------------------------------
+   Public preview templates (safe: no full tools embedded)
+   - Each preview exposes only 2 functions
+   - No text entry, no exporting, no full reports
+-------------------------------------------------------- */
 
-if (!current || !goal || current <= goal) {
-alert("Please enter a current weight that’s higher than your goal.");
-return;
+function modernPreviewHTML(){
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Modern Health Tool • Preview</title>
+<style>
+  :root{--a:#6366f1;--b:#8b5cf6;--ink:#0f172a;--muted:#475569;--card:rgba(255,255,255,.88);--line:rgba(15,23,42,.10);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#f8fafc,#e2e8f0);padding:12px;color:var(--ink)}
+  .wrap{max-width:390px;margin:0 auto;position:relative}
+  .watermark{position:absolute;top:-8px;right:10px;font-size:11px;font-weight:800;color:#0f766e;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:999px;border:1px solid rgba(15,23,42,.10)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(2,6,23,.12);padding:14px}
+  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.65);border:1px solid var(--line);padding:6px;border-radius:14px}
+  .tab{flex:1;border:0;border-radius:12px;background:transparent;padding:10px 8px;font-weight:800;font-size:12px;color:#0f766e;cursor:pointer}
+  .tab.active{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 18px rgba(99,102,241,.25)}
+  .pane{display:none;margin-top:12px}
+  .pane.active{display:block}
+  .row{background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .label{font-weight:800;color:#0f766e}
+  .val{font-weight:900;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:6px 10px;border-radius:999px;font-size:12px}
+  input[type="range"]{width:100%}
+  .result{margin-top:8px;background:rgba(255,255,255,.7);border:1px dashed rgba(99,102,241,.35);border-radius:14px;padding:12px}
+  .rtitle{font-weight:900;margin-bottom:6px}
+  .rmuted{font-size:12px;color:var(--muted);line-height:1.45}
+  .cta{margin-top:12px;border-radius:14px;padding:12px;border:1px solid rgba(99,102,241,.28);background:rgba(99,102,241,.10)}
+  .cta strong{display:block;margin-bottom:4px}
+  .cta a{display:inline-block;margin-top:8px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:900;padding:10px 12px;border-radius:999px}
+  .lock{display:inline-block;font-size:11px;font-weight:900;color:#0f766e;background:rgba(236,253,245,1);border:1px solid rgba(16,185,129,.25);padding:4px 8px;border-radius:999px;margin-left:6px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="watermark">thehealthybuck.com</div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+        <div style="font-weight:950">Modern Health Tool <span class="lock">Preview</span></div>
+        <div style="font-size:11px;color:var(--muted);font-weight:800">2 sample functions</div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Modern preview tabs">
+        <button class="tab active" data-pane="metabolism" type="button">Metabolism</button>
+        <button class="tab" data-pane="wellness" type="button">Wellness</button>
+      </div>
+
+      <div class="pane active" id="metabolism">
+        <div class="row">
+          <div class="rowhead">
+            <div class="label">Body Weight</div>
+            <div class="val" id="wval">150 lbs</div>
+          </div>
+          <input id="w" type="range" min="90" max="300" value="150" />
+        </div>
+
+        <div class="row">
+          <div class="rowhead">
+            <div class="label">Activity Level</div>
+            <div class="val" id="aval">Moderate</div>
+          </div>
+          <input id="a" type="range" min="1" max="5" value="3" />
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="rtitle">Estimated daily burn (preview)</div>
+          <div class="rmuted" id="burn">~ 2,200 kcal/day</div>
+        </div>
+      </div>
+
+      <div class="pane" id="wellness">
+        <div class="row">
+          <div class="rowhead">
+            <div class="label">Stress Level</div>
+            <div class="val" id="sval">5 / 10</div>
+          </div>
+          <input id="s" type="range" min="1" max="10" value="5" />
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="rtitle">Quick tip (preview)</div>
+          <div class="rmuted" id="tip">Try a 5-minute walk + water before your next task.</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <strong>Want the full tool?</strong>
+        <div class="rmuted">Members unlock all tabs, calculators, copy/export, and the full tool library.</div>
+        <a href="https://healthybuck.substack.com/subscribe?simple=true" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+
+  const activityLabel = (v) => (["Low","Light","Moderate","High","Athlete"][v-1] || "Moderate");
+  const burnEstimate = (weight, activity) => {
+    // simple & friendly preview estimate (not medical advice)
+    const base = 12 * weight;          // rough kcal/day baseline
+    const mult = [1.2,1.35,1.5,1.65,1.8][activity-1] || 1.5;
+    return Math.round(base * mult / 10) * 10;
+  };
+
+  function updateMetabolism(){
+    const w = parseInt($("#w").value,10);
+    const a = parseInt($("#a").value,10);
+    $("#wval").textContent = w + " lbs";
+    $("#aval").textContent = activityLabel(a);
+    const burn = burnEstimate(w,a);
+    $("#burn").textContent = "~ " + burn.toLocaleString() + " kcal/day";
+  }
+
+  const tips = [
+    "Try a 5-minute walk + water before your next task.",
+    "Do one minute of slow breathing: inhale 4, exhale 6.",
+    "Pick a single 'next action' and do it for 3 minutes.",
+    "Step outside for sunlight if you can — even briefly."
+  ];
+  function updateWellness(){
+    const s = parseInt($("#s").value,10);
+    $("#sval").textContent = s + " / 10";
+    const idx = Math.min(tips.length-1, Math.floor((s-1)/2));
+    $("#tip").textContent = tips[idx];
+  }
+
+  // tab switching
+  document.querySelectorAll(".tab").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach(p=>p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.pane).classList.add("active");
+    });
+  });
+
+  $("#w").addEventListener("input", updateMetabolism);
+  $("#a").addEventListener("input", updateMetabolism);
+  $("#s").addEventListener("input", updateWellness);
+
+  updateMetabolism();
+  updateWellness();
+<\/script>
+</body>
+</html>`;
 }
 
-var toLose = current - goal; // lb
-var weeks = Math.ceil(toLose / pace);
-var dailyDeficit = Math.round((pace * 3500) / 7); // kcal/day
+function diabeticPreviewHTML(){
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Diabetic & Hypertension Companion • Preview</title>
+<style>
+  :root{--g:#059669;--ink:#0f172a;--muted:#475569;--card:rgba(255,255,255,.88);--line:rgba(15,23,42,.10);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#f0f9f4,#e0f3e8);padding:12px;color:var(--ink)}
+  .wrap{max-width:420px;margin:0 auto}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .title{font-weight:950}
+  .badge{display:inline-block;font-size:11px;font-weight:900;color:#065f46;background:rgba(236,253,245,1);border:1px solid rgba(16,185,129,.25);padding:4px 8px;border-radius:999px;margin-left:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(2,6,23,.10);padding:14px}
+  .row{background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .label{font-weight:800;color:var(--g)}
+  .val{font-weight:900;background:linear-gradient(135deg,#10b981,var(--g));color:#fff;padding:6px 10px;border-radius:999px;font-size:12px}
+  input[type="range"]{width:100%}
+  .result{margin-top:6px;background:rgba(255,255,255,.7);border:1px dashed rgba(16,185,129,.35);border-radius:14px;padding:12px}
+  .rtitle{font-weight:900;margin-bottom:6px}
+  .rmuted{font-size:12px;color:var(--muted);line-height:1.45}
+  .cta{margin-top:12px;border-radius:14px;padding:12px;border:1px solid rgba(16,185,129,.28);background:rgba(16,185,129,.10)}
+  .cta strong{display:block;margin-bottom:4px}
+  .cta a{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#10b981,var(--g));color:#fff;text-decoration:none;font-weight:900;padding:10px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="title">Diabetic & Hypertension Companion <span class="badge">Preview</span></div>
+      <div style="font-size:11px;color:var(--muted);font-weight:800">2 sample functions</div>
+    </div>
 
-document.getElementById("hb-pace-text").textContent = pace + " lb";
-document.getElementById("hb-weeks").textContent = weeks;
-document.getElementById("hb-deficit").textContent = dailyDeficit;
+    <div class="card">
+      <div class="row">
+        <div class="rowhead">
+          <div class="label">Blood Glucose</div>
+          <div class="val" id="gval">100 mg/dL</div>
+        </div>
+        <input id="g" type="range" min="50" max="350" value="100" />
+        <div class="result" aria-live="polite">
+          <div class="rtitle">Glucose category (preview)</div>
+          <div class="rmuted" id="gcat">Normal (fasting)</div>
+        </div>
+      </div>
 
-document.getElementById("hb-result").style.display = "block";
+      <div class="row">
+        <div class="rowhead">
+          <div class="label">Blood Pressure</div>
+          <div class="val" id="bpval">120 / 80</div>
+        </div>
+        <div style="display:grid;gap:10px">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="font-size:12px;font-weight:800;color:var(--muted)">Systolic</div>
+              <div style="font-size:12px;font-weight:900;color:var(--muted)" id="sysv">120</div>
+            </div>
+            <input id="sys" type="range" min="80" max="200" value="120" />
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="font-size:12px;font-weight:800;color:var(--muted)">Diastolic</div>
+              <div style="font-size:12px;font-weight:900;color:var(--muted)" id="diav">80</div>
+            </div>
+            <input id="dia" type="range" min="50" max="130" value="80" />
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="rtitle">BP category (preview)</div>
+          <div class="rmuted" id="bpcat">Normal</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <strong>Want the full companion?</strong>
+        <div class="rmuted">Members unlock journaling, tracking history, insights, reports, copy/export, and more.</div>
+        <a href="https://healthybuck.substack.com/subscribe?simple=true" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      </div>
+
+      <div style="margin-top:10px;font-size:10px;color:var(--muted);line-height:1.4">
+        <strong>Medical disclaimer:</strong> This preview is educational only and not a substitute for professional medical advice.
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+
+  function glucoseCategory(g){
+    if (g < 70) return "Low";
+    if (g < 100) return "Normal (fasting)";
+    if (g < 126) return "Normal (post‑meal)";
+    if (g < 200) return "Elevated";
+    return "High";
+  }
+
+  function bpCategory(sys, dia){
+    if (sys < 120 && dia < 80) return "Normal";
+    if (sys < 130 && dia < 80) return "Elevated";
+    if (sys < 140 || dia < 90) return "Stage 1 Hypertension";
+    return "Stage 2 Hypertension";
+  }
+
+  function updateGlucose(){
+    const g = parseInt($("#g").value,10);
+    $("#gval").textContent = g + " mg/dL";
+    $("#gcat").textContent = glucoseCategory(g);
+  }
+
+  function updateBP(){
+    const sys = parseInt($("#sys").value,10);
+    const dia = parseInt($("#dia").value,10);
+    $("#sysv").textContent = sys;
+    $("#diav").textContent = dia;
+    $("#bpval").textContent = sys + " / " + dia;
+    $("#bpcat").textContent = bpCategory(sys, dia);
+  }
+
+  $("#g").addEventListener("input", updateGlucose);
+  $("#sys").addEventListener("input", updateBP);
+  $("#dia").addEventListener("input", updateBP);
+
+  updateGlucose();
+  updateBP();
+<\/script>
+</body>
+</html>`;
+}
+
+/* -------------------------------------------------------
+   Hero preview controller (guided, not fully interactive)
+-------------------------------------------------------- */
+
+const PREVIEWS = {
+  modern: {
+    title: "Modern Health Tool (Preview)",
+    hint: "Preview: switch tabs + move one slider to see results. Subscribe to unlock everything.",
+    html: modernPreviewHTML
+  },
+  diabetic: {
+    title: "Diabetic & Hypertension Companion (Preview)",
+    hint: "Preview: adjust glucose + blood pressure sliders. Subscribe to unlock journaling, insights, and reports.",
+    html: diabeticPreviewHTML
+  }
 };
-})();
 
-// --- Mini 3-store compare demo (Walmart, Amazon, Target)
-// NOTE: Prices are sample placeholders to demonstrate the experience.
-// Swap these with your real weekly pulls whenever you're ready.
-(function(){
-  const STORES = {
-    walmart: { label: "Walmart" },
-    amazon: { label: "Amazon" },
-    target: { label: "Target" }
-  };
+const previewShell = document.getElementById("previewShell");
+const toolFrame = document.getElementById("toolFrame");
+const previewTitle = document.getElementById("previewTitle");
+const demoHintText = document.getElementById("demoHintText");
+const replayBtn = document.getElementById("replayBtn");
 
-  const FEATURED = {
-    allulose: {
-      unit: "example pack",
-      stores: {
-        walmart: { price: 8.98, link: "https://www.walmart.com/search?q=allulose" },
-        amazon:  { price: 9.49, link: "https://www.amazon.com/s?k=allulose" },
-        target:  { price: 10.29, link: "https://www.target.com/s?searchTerm=allulose" }
-      }
-    },
-    spice: {
-      unit: "example jar",
-      stores: {
-        walmart: { price: 7.48, link: "https://www.walmart.com/search?q=chili+crisp" },
-        amazon:  { price: 8.19, link: "https://www.amazon.com/s?k=chili+crisp" },
-        target:  { price: 8.99, link: "https://www.target.com/s?searchTerm=chili+crisp" }
-      }
-    },
-    hemp: {
-      unit: "example bag",
-      stores: {
-        walmart: { price: 6.84, link: "https://www.walmart.com/search?q=hemp+seeds" },
-        amazon:  { price: 7.39, link: "https://www.amazon.com/s?k=hemp+seeds" },
-        target:  { price: 7.99, link: "https://www.target.com/s?searchTerm=hemp+seeds" }
-      }
-    }
-  };
+let currentToolKey = null;
 
-  function bestStore(stores){
-    const entries = Object.entries(stores).filter(([,v]) => v && typeof v.price === "number");
-    if(!entries.length) return null;
-    return entries.reduce((best, cur) => cur[1].price < best[1].price ? cur : best, entries[0]);
+function setPressed(toolKey){
+  document.querySelectorAll(".chip").forEach(btn=>{
+    const pressed = btn.dataset.tool === toolKey;
+    btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+  });
+}
+
+function loadToolPreview(toolKey){
+  const t = PREVIEWS[toolKey];
+  if(!t) return;
+
+  currentToolKey = toolKey;
+  setPressed(toolKey);
+
+  previewTitle.textContent = t.title;
+  demoHintText.textContent = t.hint;
+
+  // Use srcdoc so nothing "bleeds" into the main DOM.
+  // Also avoids embedding huge production HTML (public preview stays small).
+  toolFrame.srcdoc = t.html();
+
+  previewShell.style.display = "block";
+  previewShell.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.querySelectorAll(".chip").forEach(btn=>{
+  btn.addEventListener("click", ()=> loadToolPreview(btn.dataset.tool));
+});
+
+
+const backToChipsBtn = document.getElementById("backToChipsBtn");
+const chipsWrap = document.querySelector(".tool-chips");
+backToChipsBtn.addEventListener("click", ()=>{
+  // Smoothly return to the chooser so visitors can compare previews.
+  if (chipsWrap) {
+    chipsWrap.scrollIntoView({behavior:"smooth", block:"center"});
+    // Move keyboard focus to the first chip for accessibility.
+    const first = chipsWrap.querySelector(".chip");
+    if (first) first.focus({preventScroll:true});
+  } else {
+    window.scrollTo({top: 0, behavior: "smooth"});
   }
+});
 
-  function renderCompare(key){
-    const data = FEATURED[key];
-    if(!data) return;
-
-    const best = bestStore(data.stores);
-    if(!best) return;
-
-    const bestKey = best[0];
-    const bestPrice = best[1].price;
-
-    const rowsEl = document.getElementById(`rows-${key}`);
-    const buysEl = document.getElementById(`buys-${key}`);
-    const pillEl = document.getElementById(`best-pill-${key}`);
-
-    if(!rowsEl || !buysEl || !pillEl) return;
-
-    // pill
-    pillEl.style.display = "inline-flex";
-    pillEl.textContent = `Best right now: $${bestPrice.toFixed(2)} at ${STORES[bestKey].label}`;
-
-    // rows (sorted)
-    const rows = Object.entries(data.stores)
-      .map(([k,v]) => ({ key:k, price:v.price, link:v.link, diff: +(v.price - bestPrice).toFixed(2) }))
-      .sort((a,b)=>a.price-b.price);
-
-    rowsEl.innerHTML = "";
-    rows.forEach(r=>{
-      const tr = document.createElement("tr");
-      if(r.diff === 0) tr.className = "hb-row-best";
-      const diffText = r.diff === 0 ? "—" : `+$${r.diff.toFixed(2)}`;
-      tr.innerHTML = `<td>${STORES[r.key].label}</td><td>$${r.price.toFixed(2)}</td><td>${diffText}</td>`;
-      rowsEl.appendChild(tr);
-    });
-
-    // buy buttons
-    buysEl.innerHTML = "";
-    rows.forEach(r=>{
-      const a = document.createElement("a");
-      a.href = r.link;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.className = "hb-buy" + (r.diff === 0 ? "" : " secondary");
-      a.textContent = r.diff === 0 ? `Buy at ${STORES[r.key].label}` : `${STORES[r.key].label}`;
-      buysEl.appendChild(a);
-    });
-  }
-
-  // render all three
-  Object.keys(FEATURED).forEach(renderCompare);
-})();
-
-
-// --- Smooth internal scrolling (Carrd/iframe-safe)
-(function(){
-  function bindScroll(selector){
-    document.querySelectorAll(selector).forEach(function(a){
-      var href = a.getAttribute("href") || "";
-      if(!href.startsWith("#") || href.length < 2) return;
-      var id = href.slice(1);
-      var target = document.getElementById(id);
-      if(!target) return;
-
-      a.addEventListener("click", function(e){
-        // Carrd/iframe sometimes swallows hash scrolling; force it.
-        e.preventDefault();
-        try { history.replaceState(null, "", "#" + id); } catch(_) {}
-        target.scrollIntoView({behavior:"smooth", block:"start"});
-      });
-    });
-  }
-
-  // Bind only the key CTA buttons + any other in-page anchors
-  bindScroll('a.btn[href^="#"], a.hb-cta-btn[href^="#"]');
-})();
-
+replayBtn.addEventListener("click", ()=>{
+  if(!currentToolKey) return;
+  loadToolPreview(currentToolKey);
+});
 </script>
 
 </body>
